@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorando Django</title>
+    <style>
+        /* --- Variables de Color (Dark Mode) --- */
+        :root {
+            --django-green: #094b33;
+            --django-light-green: #44b78b;
+            --dark-primary: #121212;  /* Fondo principal */
+            --dark-secondary: #1e1e1e; /* Fondo del sidebar */
+            --text-primary: #f0f0f0;   /* Texto principal */
+            --text-secondary: #aaaaaa; /* Texto más tenue */
+            --border-color: #333;
+        }
+
+        /* --- Reseteo y Estilos Globales --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            /* Efecto de scroll suave al hacer clic */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--dark-primary);
+            color: var(--text-primary);
+            display: flex; /* Usamos flexbox para el layout */
+        }
+
+        /* --- Barra Lateral (Sidebar) --- */
+        .sidebar {
+            width: 260px;
+            height: 100vh; /* Ocupa toda la altura */
+            position: fixed; /* Fijo en la pantalla */
+            top: 0;
+            left: 0;
+            background-color: var(--dark-secondary);
+            border-right: 1px solid var(--border-color);
+            padding: 2rem;
+            overflow-y: auto; /* Permite scroll si hay muchos enlaces */
+        }
+
+        .sidebar-logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--django-light-green);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .sidebar-nav ul {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        /* Efecto hover */
+        .sidebar-nav a:hover {
+            background-color: #2a2a2a;
+            color: var(--text-primary);
+        }
+
+        /* --- ESTADO ACTIVO (La interactividad) --- */
+        /* Esta clase se añadirá con JavaScript */
+        .sidebar-nav a.active {
+            background-color: var(--django-green);
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(9, 75, 51, 0.4);
+        }
+
+        /* --- Contenido Principal --- */
+        .main-content {
+            /* Dejamos espacio para el sidebar */
+            margin-left: 260px; 
+            padding: 3rem 4rem;
+            width: calc(100% - 260px); /* Ocupa el resto del ancho */
+        }
+
+        .content-section {
+            /* Dejamos espacio para ver cada sección */
+            min-height: 85vh; 
+            padding-top: 2rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px dashed var(--border-color);
+
+            /* Importante para el anclaje */
+            scroll-margin-top: 2rem;
+        }
+
+        .content-section:last-child {
+            border-bottom: none;
+        }
+
+        .content-section h2 {
+            font-size: 2.8rem;
+            color: var(--django-light-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section p, .content-section ul {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--text-primary);
+            max-width: 800px;
+            margin-bottom: 1rem;
+        }
+        
+        .content-section ul {
+            margin-left: 2rem;
+        }
+
+        .content-section code {
+            background-color: #2a2a2a;
+            color: #f0f0f0;
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-family: "Courier New", Courier, monospace;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-logo">django</div>
+        <ul class="sidebar-nav">
+            <li><a href="#que-es" class="active">¿Qué es?</a></li>
+            <li><a href="#funcion">Función</a></li>
+            <li><a href="#estructura">Estructura MVT</a></li>
+            <li><a href="#ventajas">Ventajas</a></li>
+            <li><a href="#desventajas">Desventajas</a></li>
+            <li><a href="#ecosistema">Ecosistema</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <section id="que-es" class="content-section">
+            <h2>¿Qué es Django?</h2>
+            <p>Django es un framework de Python de "baterías incluidas". Esto significa que provee un conjunto completo de herramientas para construir aplicaciones web robustas y escalables, directamente desde la instalación.</p>
+            <p>Se enfoca en el principio <strong>DRY (Don't Repeat Yourself - No te repitas)</strong>, promoviendo la reutilización de código y un desarrollo rápido. Fue creado para construir aplicaciones web complejas, orientadas a contenido y con plazos de entrega ajustados.</p>
+        </section>
+
+        <section id="funcion" class="content-section">
+            <h2>Función</h2>
+            <p>La función principal de Django es abstraer las tareas comunes y complejas del desarrollo web. En lugar de escribir código para conectarte a la base de datos, gestionar usuarios o crear un panel de administración, Django te lo da hecho.</p>
+            <p>Sus componentes clave son:</p>
+            <ul>
+                <li><strong>El ORM (Object-Relational Mapper):</strong> Permite interactuar con tu base de datos (SQL) usando código Python simple, en lugar de escribir consultas SQL complejas.</li>
+                <li><strong>El Admin de Django:</strong> Genera automáticamente un panel de administración completo para gestionar los datos de tu aplicación. Es una de sus características más potadas.</li>
+                <li><strong>Sistema de Plantillas:</strong> Un motor para generar HTML dinámicamente, mezclando lógica de Python con la estructura de la página.</li>
+            </ul>
+        </section>
+
+        <section id="estructura" class="content-section">
+            <h2>Estructura MVT</h2>
+            <p>Django no sigue el patrón MVC (Modelo-Vista-Controlador) tradicional. En su lugar, utiliza su propia arquitectura llamada <strong>MVT (Modelo-Vista-Template)</strong>.</p>
+            <p>La lógica se separa de la siguiente manera:</p>
+            <ul>
+                <li><strong>Modelo (Model):</strong> Es la definición de tus datos (<code>models.py</code>). Define la estructura de tu base de datos, los campos y sus relaciones. Es la única fuente de verdad de tus datos.</li>
+                <li><strong>Vista (View):</strong> Es la lógica de negocio (<code>views.py</code>). La "Vista" de Django recibe una solicitud web, interactúa con el "Modelo" para obtener datos y decide qué datos enviar a la "Plantilla". (Equivale al "Controlador" en MVC).</li>
+                <li><strong>Plantilla (Template):</strong> Es el archivo HTML con marcadores de posición (<code>.html</code>). Se encarga exclusivamente de presentar los datos que la "Vista" le entregó. (Equivale a la "Vista" en MVC).</li>
+            </ul>
+            
+        </section>
+
+        <section id="ventajas" class="content-section">
+            <h2>Ventajas</h2>
+            <ul>
+                <li><strong>Admin Automático:</strong> Ahorra semanas de desarrollo al proveer un panel de administración seguro y funcional con solo unas pocas líneas de código.</li>
+                <li><strong>ORM Robusto:</strong> Su ORM es uno de los más maduros y potentes, facilitando migraciones y consultas complejas a la base de datos.</li>
+                <li><strong>Seguridad Integrada:</strong> Viene con protección nativa contra los ataques web más comunes (XSS, CSRF, Inyección SQL) activada por defecto.</li>
+                <li><strong>Gran Comunidad:</strong> Al ser uno de los frameworks más antiguos y populares, tiene una documentación excelente y una comunidad enorme.</li>
+            </ul>
+        </section>
+
+        <section id="desventajas" class="content-section">
+            <h2>Desventajas</h2>
+            <ul>
+                <li><strong>Monolítico:</strong> Para proyectos muy pequeños (como un microservicio simple), Django puede ser excesivo. Frameworks como Flask o FastAPI son más ligeros.</li>
+                <li><strong>Sincrónico por Defecto:</strong> Django fue construido en la era síncrona. Aunque ha añadido soporte asíncrono (ASGI), no es su enfoque principal, a diferencia de frameworks más nuevos.</li>
+                <li><strong>"El modo Django":</strong> Es muy "opinado". Te dice cómo debes estructurar tu proyecto. Esto es bueno para la productividad, pero puede ser restrictivo si quieres hacer las cosas de una manera no estándar.</li>
+            </ul>
+        </section>
+
+        <section id="ecosistema" class="content-section">
+            <h2>Ecosistema (Más allá de Django)</h2>
+            <p>La verdadera potencia de Django se multiplica con su ecosistema. No estás limitado a lo que trae por defecto.</p>
+            <ul>
+                <li><strong>Django REST Framework (DRF):</strong> El paquete estándar de la industria para construir APIs RESTful potentes y seguras sobre Django.</li>
+                <li><strong>Celery:</strong> Para gestionar tareas en segundo plano (como enviar correos masivos, procesar imágenes, etc.) sin bloquear la aplicación principal.</li>
+                <li><strong>Sitios Famosos:</strong> Django ha sido la base de aplicaciones gigantes como <strong>Instagram</strong>, <strong>Spotify</strong>, <strong>Pinterest</strong> y <strong>The Washington Post</strong>.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        // Espera a que el contenido de la página esté cargado
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Seleccionar todos los elementos necesarios
+            const sections = document.querySelectorAll('.content-section');
+            const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+            // 2. Función que se ejecutará cada vez que el usuario haga scroll
+            const onScroll = () => {
+                let currentSection = '';
+
+                // 3. Revisar qué sección está en la pantalla
+                sections.forEach(section => {
+                    // getBoundingClientRect().top es la distancia desde 
+                    // la parte superior de la ventana
+                    const sectionTop = section.getBoundingClientRect().top;
+                    
+                    // Si la sección está cerca de la parte superior (150px)
+                    if (sectionTop <= 150) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                // 4. Actualizar los enlaces en el sidebar
+                navLinks.forEach(link => {
+                    // Quita la clase 'active' de todos
+                    link.classList.remove('active');
+                    
+                    // Si el href del enlace (sin el #) coincide con la sección actual...
+                    if (link.getAttribute('href').substring(1) === currentSection) {
+                        // ...le añade la clase 'active'
+                        link.classList.add('active');
+                    }
+                });
+
+                // Caso especial para el primer enlace si estamos al inicio
+                if (window.scrollY < 200 && !currentSection) {
+                    navLinks[0].classList.add('active');
+                }
+            };
+
+            // 5. Escuchar el evento 'scroll' y ejecutar la función
+            window.addEventListener('scroll', onScroll);
+            
+            // Ejecuta la función una vez al cargar la página
+            onScroll();
+        });
+    </script>
+
+</body>
+</html>
